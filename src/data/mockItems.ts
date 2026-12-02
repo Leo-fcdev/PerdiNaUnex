@@ -1,0 +1,157 @@
+import { Category, ClaimRequest, Item } from '../types';
+
+export const CATEGORIES: Category[] = [
+  'Eletrônicos',
+  'Documentos',
+  'Garrafas',
+  'Acessórios',
+  'Chaves',
+  'Material',
+  'Roupas',
+  'Outros',
+];
+
+export const CAMPUS_LOCATIONS: string[] = [
+  'Biblioteca — 2º andar',
+  'Bloco Acadêmico — Sala 204',
+  'Cantina Central',
+  'Estacionamento Principal',
+  'Laboratório de Informática 3',
+  'Recepção Principal',
+  'Auditório Unex',
+  'Sala de Aula — Bloco B',
+];
+
+export const INITIAL_ITEMS: Item[] = [
+  {
+    id: 'item-1',
+    name: 'Mochila preta',
+    description:
+      'Mochila preta de nylon com bolso frontal de zíper e um chaveiro verde preso no puxador. Encontrada ao lado das mesas de estudo em grupo.',
+    category: 'Acessórios',
+    location: 'Biblioteca — 2º andar',
+    date: '02/12/2026',
+    type: 'encontrado',
+    status: 'no_balcao',
+    image: require('../../assets/items/mochila.png'),
+    pickupLocation: 'Secretaria Acadêmica — Balcão de Achados (08h às 21h)',
+    securityQuestion: 'Qual item ou caderno está guardado dentro do bolso frontal?',
+    createdAt: Date.now() - 1000 * 60 * 45,
+  },
+  {
+    id: 'item-2',
+    name: 'Garrafa térmica azul',
+    description:
+      'Garrafa térmica de inox azul royal de 650ml com tampa preta de rosca e pequena marca de uso na base. Esquecida após a aula da manhã.',
+    category: 'Garrafas',
+    location: 'Bloco Acadêmico — Sala 204',
+    date: '02/12/2026',
+    type: 'perdido',
+    status: 'procurando',
+    image: require('../../assets/items/garrafa.png'),
+    contactHint: 'Registrado por Lucas Mendes (Engenharia) — avise pelo botão abaixo.',
+    createdAt: Date.now() - 1000 * 60 * 120,
+  },
+  {
+    id: 'item-3',
+    name: 'Chave com chaveiro verde',
+    description:
+      'Molho com duas chaves prateadas em argola metálica acompanhadas de um chaveiro retangular verde-limão. Encontrado próximo à guarita.',
+    category: 'Chaves',
+    location: 'Estacionamento Principal',
+    date: '01/12/2026',
+    type: 'encontrado',
+    status: 'no_balcao',
+    image: require('../../assets/items/chave.png'),
+    pickupLocation: 'Secretaria Acadêmica — Balcão de Achados (08h às 21h)',
+    securityQuestion: 'Qual é a marca ou formato da segunda chave no molho?',
+    createdAt: Date.now() - 1000 * 60 * 60 * 14,
+  },
+  {
+    id: 'item-4',
+    name: 'Fone Bluetooth sem fio',
+    description:
+      'Estojo branco com fones intra-auriculares sem fio e LED verde na parte frontal. Perdi durante a troca de turma na sala de aula.',
+    category: 'Eletrônicos',
+    location: 'Sala de Aula — Bloco B',
+    date: '01/12/2026',
+    type: 'perdido',
+    status: 'procurando',
+    image: require('../../assets/items/fone.png'),
+    contactHint: 'Registrado por Mariana Silva (Direito) — avise caso tenha encontrado.',
+    createdAt: Date.now() - 1000 * 60 * 60 * 18,
+  },
+  {
+    id: 'item-5',
+    name: 'Carteira marrom de couro',
+    description:
+      'Carteira compacta marrom com fecho de botão dourado e divisória para cartões. Entregue pela equipe da cantina ao balcão da secretaria.',
+    category: 'Acessórios',
+    location: 'Cantina Central',
+    date: '30/11/2026',
+    type: 'encontrado',
+    status: 'em_verificacao',
+    image: require('../../assets/items/carteira.png'),
+    pickupLocation: 'Secretaria Acadêmica — Balcão de Achados (08h às 21h)',
+    securityQuestion: 'Qual cartão ou documento está no primeiro compartimento?',
+    createdAt: Date.now() - 1000 * 60 * 60 * 36,
+  },
+  {
+    id: 'item-6',
+    name: 'Caderno espiral azul-marinho',
+    description:
+      'Caderno universitário capa dura azul-marinho com elástico verde e etiqueta branca na capa. Contém anotações de Cálculo e Física.',
+    category: 'Material',
+    location: 'Biblioteca — 1º andar',
+    date: '30/11/2026',
+    type: 'perdido',
+    status: 'procurando',
+    image: require('../../assets/items/caderno.png'),
+    contactHint: 'Registrado por Rafael Costa (Sistemas) — gratidão a quem encontrar.',
+    createdAt: Date.now() - 1000 * 60 * 60 * 42,
+  },
+  {
+    id: 'item-7',
+    name: 'Carregador USB-C branco',
+    description:
+      'Fonte branca de carregamento rápido com cabo USB-C acoplado, deixada conectada na bancada 04 ao final da aula prática.',
+    category: 'Eletrônicos',
+    location: 'Laboratório de Informática 3',
+    date: '29/11/2026',
+    type: 'encontrado',
+    status: 'no_balcao',
+    image: require('../../assets/items/carregador.png'),
+    pickupLocation: 'Secretaria Acadêmica — Balcão de Achados (08h às 21h)',
+    securityQuestion: 'Qual é a potência (W) ou marca impressa na fonte?',
+    createdAt: Date.now() - 1000 * 60 * 60 * 60,
+  },
+  {
+    id: 'item-8',
+    name: 'Carteirinha Estudantil Unex',
+    description:
+      'Documento de identificação estudantil da Unex com foto. Foi perdido próximo ao balcão da recepção ao retirar um protocolo.',
+    category: 'Documentos',
+    location: 'Recepção Principal',
+    date: '29/11/2026',
+    type: 'perdido',
+    status: 'procurando',
+    image: require('../../assets/items/documento.png'),
+    contactHint: 'Registrado por Beatriz Oliveira (Enfermagem) — entre em contato.',
+    createdAt: Date.now() - 1000 * 60 * 60 * 72,
+  },
+];
+
+export const INITIAL_CLAIMS: ClaimRequest[] = [
+  {
+    id: 'claim-1',
+    itemId: 'item-5',
+    itemName: 'Carteira marrom de couro',
+    itemLocation: 'Cantina Central',
+    itemType: 'encontrado',
+    requesterName: 'João Pedro Almeida',
+    requesterContact: 'joao.almeida@unex.edu.br',
+    proofDetail: 'Tem meu cartão de transporte e a carteirinha da biblioteca no primeiro bolso.',
+    status: 'em_verificacao',
+    createdAtLabel: 'Ontem, 16:20',
+  },
+];

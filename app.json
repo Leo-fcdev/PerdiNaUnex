@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "PerdiNaUnex",
+    "slug": "perdinaunex",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#14133C"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "O PerdiNaUnex precisa acessar a câmera para fotografar objetos perdidos ou encontrados.",
+        "NSPhotoLibraryUsageDescription": "O PerdiNaUnex precisa acessar sua galeria para anexar fotos dos objetos."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#14133C"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/favicon.png",
+      "name": "PerdiNaUnex — Achados e Perdidos do Campus"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "O PerdiNaUnex usa sua galeria para adicionar fotos aos objetos cadastrados.",
+          "cameraPermission": "O PerdiNaUnex usa sua câmera para fotografar objetos encontrados ou perdidos."
+        }
+      ],
+      "expo-font",
+      "expo-asset"
+    ]
+  }
+}
